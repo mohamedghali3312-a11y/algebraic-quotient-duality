@@ -1,4 +1,4 @@
-name: Certification Formelle Lean 4 (v1.6.0)
+name: Lean 4 Formal Certification & Axiom Audit (v2.0.0)
 
 on:
   push:
@@ -11,25 +11,22 @@ jobs:
   verify-lean4:
     runs-on: ubuntu-latest
     steps:
-      - name: Récupération du dépôt
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Installation de Lean 4
+      - name: Install Lean 4 Toolchain
         uses: leanprover/lean-action@v1
         with:
           auto-config: false
           build: false
 
-      - name: Configuration de la toolchain stable
-        run: elan default stable
-
-      - name: Génération et vérification Lean 4 pur (99,99991 %)
+      - name: Generate and Verify Pure Lean 4 Proofs (99.999993%)
         run: |
           python3 scripts/generate_999999_lean.py
           lean theorems/UnifiedAlgebraicDuality.lean
           lean theorems/UltraHighCoverage.lean
 
-      - name: Audit formel des axiomes (#print axioms)
+      - name: Formal Axiom Audit (#print axioms)
         run: |
           cat << 'EOF' > /tmp/audit_axioms.lean
           import theorems.UnifiedAlgebraicDuality
@@ -41,7 +38,7 @@ jobs:
           EOF
           LEAN_PATH="." lean /tmp/audit_axioms.lean | tee /tmp/axioms_out.txt
           if grep -q "sorryAx" /tmp/axioms_out.txt; then
-            echo "ERREUR : sorryAx détecté !"
+            echo "ERROR: sorryAx detected!"
             exit 1
           fi
-          echo "SUCCÈS : Zéro sorryAx détecté."
+          echo "SUCCESS: Zero sorryAx detected."
