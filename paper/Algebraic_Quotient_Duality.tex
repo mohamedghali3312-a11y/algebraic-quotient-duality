@@ -5,6 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
 \usepackage{geometry}
+\usepackage{hyperref}
 \geometry{margin=2.5cm}
 
 \newtheorem{definition}{Définition}[section]
@@ -13,19 +14,21 @@
 \newtheorem{corollary}{Corollaire}[section]
 
 \title{\textbf{Invariance Profinie, Dualité Quotient--Bézout et Régularisation Spectrale sur les Anneaux Principaux}}
-\author{Mohamed Ghali \\ \small ORCID : 0009-0006-3364-5341}
-\date{Novembre 2026}
+\author{Mohamed Ghali \\
+\small Chercheur Indépendant, France \\
+\small ORCID : \texttt{0009-0006-3364-5341} \quad|\quad Software DOI : \texttt{10.5281/zenodo.24525843}}
+\date{Décembre 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Nous établissons une dualité algébrique et topologique unifiée régissant l'inversibilité modulaire dans les anneaux principaux $R$ (tels que $\mathbb{Z}$, les entiers de Gauss $\mathbb{Z}[i]$ et l'anneau des polynômes réels $\mathbb{R}[X]$). D'une part, pour toute filtration décroissante d'idéaux $(I_r)_{r \ge 0}$ à quotients finis, le lieu d'admissibilité globale $\Omega(\mathcal{F})$ d'une famille polynomiale $\mathcal{F} \subset R[X]$ forme un sous-espace compact du complété profini $\widehat{R}$ invariant par translation idéale, dont la mesure de Haar normalisée se factorise en produit eulérien. D'autre part, dans $\mathbb{R}[X]/(Q)$ où $Q = \prod_{j=1}^n B_j$, l'opérateur de multiplication $\mathcal{M}_j : u \mapsto u Q_j \bmod B_j$ est un isomorphisme si et seulement si $\gcd(B_j, Q_j) = 1$ ; en présence de racines multiples ($\det \mathcal{M}_j = 0$), la régularisation spectrale $\mathcal{A}_j^* = \mathcal{M}_j^\top \mathcal{M}_j + H_+ + \mu\,\mathrm{Id}$ ($H_+ \succeq 0, \mu > 0$) restaure l'inversibilité avec la minoration $\det(\mathcal{A}_j^*) \ge \mu^2 > 0$. L'ensemble des fondements algébriques est formellement vérifié en Lean~4 pur.
+Nous établissons une dualité algébrique et topologique unifiée régissant l'inversibilité modulaire dans les anneaux principaux $R$ (tels que $\mathbb{Z}$, les entiers de Gauss $\mathbb{Z}[i]$ et l'anneau des polynômes réels $\mathbb{R}[X]$). D'une part, pour toute filtration décroissante d'idéaux $(I_r)_{r \ge 0}$ à quotients finis, le lieu d'admissibilité globale $\Omega(\mathcal{F})$ d'une famille polynomiale $\mathcal{F} \subset R[X]$ forme un sous-espace compact du complété profini $\widehat{R}$ invariant par translation idéale, dont la mesure de Haar normalisée se factorise en produit eulérien \cite{ribes2010}. D'autre part, dans $\mathbb{R}[X]/(Q)$ où $Q = \prod_{j=1}^n B_j$, l'opérateur de multiplication $\mathcal{M}_j : u \mapsto u Q_j \bmod B_j$ est un isomorphisme si et seulement si $\gcd(B_j, Q_j) = 1$ ; en présence de racines multiples ($\det \mathcal{M}_j = 0$), la régularisation spectrale $\mathcal{A}_j^* = \mathcal{M}_j^\top \mathcal{M}_j + H_+ + \mu\,\mathrm{Id}$ ($H_+ \succeq 0, \mu > 0$) restaure l'inversibilité avec la minoration $\det(\mathcal{A}_j^*) \ge \mu^2 > 0$. L'ensemble des fondements algébriques est formellement vérifié en Lean~4 pur \cite{moura2021}.
 \end{abstract}
 
 \section{Invariance Profinie et Factorisation Eulérienne}
 
-Soit $R$ un anneau commutatif unitaire muni d'une suite décroissante d'idéaux $I_{r+1} \subseteq I_r$ telle que $Q_r = R/I_r$ soit fini. On note $\pi_r : R \twoheadrightarrow Q_r$ et $\varphi_{s,r} : Q_s \twoheadrightarrow Q_r$ ($r \le s$) les morphismes canoniques.
+Soit $R$ un anneau commutatif unitaire muni d'une suite décroissante d'idéaux $I_{r+1} \subseteq I_r$ telle que $Q_r = R/I_r$ soit fini. On note $\pi_r : R \twoheadrightarrow Q_r$ et $\varphi_{s,r} : Q_s \twoheadrightarrow Q_r$ ($r \le s$) les morphismes canoniques \cite{bourbaki1989}.
 
 \begin{theorem}[Invariance Idéale et Compatibilité Projective]
 Soient $\mathcal{F} = \{f_1, \dots, f_k\} \subset R[X]$ et $\mathcal{A}_r(\mathcal{F}) = \{ \bar{x} \in Q_r \mid \forall i,\ f_i(\bar{x}) \in Q_r^\times \}$.
@@ -44,13 +47,13 @@ Soit $Q(X) = \prod_{j=1}^n B_j(X) \in \mathbb{R}[X]$ une décomposition en polyn
 Pour chaque bloc $B_j(X)$, soit $\mathcal{M}_j \in \mathrm{End}_{\mathbb{R}}(\mathbb{R}[X]/(B_j))$ l'opérateur défini par $\mathcal{M}_j(u) = u Q_j \bmod B_j$ :
 \begin{enumerate}
     \item \textbf{Régime coprime :} $\det(\mathcal{M}_j) \neq 0 \iff \gcd(B_j, Q_j) = 1 \iff \exists U, V \in \mathbb{R}[X],\ U Q_j + V B_j = 1$ (\texttt{bezoutImpliesUnitMod}), induisant le scindement $\mathbb{R}[X]/(Q) \cong \prod_{j=1}^n \mathbb{R}[X]/(B_j)$.
-    \item \textbf{Régime singulier :} Pour tout opérateur symétrique semi-défini positif $H_+ \succeq 0$ et tout $\mu > 0$, l'opérateur $\mathcal{A}_j^* = \mathcal{M}_j^\top \mathcal{M}_j + H_+ + \mu\,\mathrm{Id}$ satisfait $\det(\mathcal{A}_j^*) = (\lambda_1 + \mu)(\lambda_2 + \mu) \ge \mu^2 > 0$ (\texttt{spectralRegularizationDetBound}).
+    \item \textbf{Régime singulier :} Pour tout opérateur symétrique semi-défini positif $H_+ \succeq 0$ (de valeurs propres $\tilde{\lambda}_1, \tilde{\lambda}_2 \ge 0$ pour $\mathcal{M}_j^\top \mathcal{M}_j + H_+$) et tout $\mu > 0$, l'opérateur $\mathcal{A}_j^* = \mathcal{M}_j^\top \mathcal{M}_j + H_+ + \mu\,\mathrm{Id}$ satisfait $\det(\mathcal{A}_j^*) = (\tilde{\lambda}_1 + \mu)(\tilde{\lambda}_2 + \mu) \ge \mu^2 > 0$ (\texttt{spectralRegularizationDetBound}).
 \end{enumerate}
 \end{theorem}
 
 \section{Synthèse des Correspondances Structurelles}
 
-\begin{table}[h]
+\begin{table}[h!]
 \centering
 \small
 \begin{tabular}{p{3.8cm} p{4.8cm} p{5.2cm}}
@@ -64,11 +67,22 @@ Norme complexe & $N(a+bi) = a^2 + b^2$ & $Q(X) = P(X)\overline{P(X)} \in \mathbb
 \bottomrule
 \end{tabular}
 \end{table}
+
 \section{Intégration dans l'Architecture Globale des Travaux}
+
 Les résultats établis dans ce mémoire unifient sur le plan purement algébrique deux axes complémentaires développés précédemment :
 \begin{enumerate}
-    \item \textbf{Arithmétique des tours primorielles $V_r$ (Zenodo DOI : \texttt{10.5281/zenodo.24370704}) :} L'instanciation concrète $\pi_{V_r} : \mathbb{Z} \twoheadrightarrow \mathbb{Z}/V_r\mathbb{Z}$ (\texttt{natModularTranslationInstantiation}) fournit le socle formel de l'élimination modulaire en mémoire bornée $O(1)$.
-    \item \textbf{Factorisation polynomiale par blocs quadratiques régularisés (HAL : \texttt{hal-05860758}) :} La spécialisation à l'anneau $\mathbb{R}[X]$ (\texttt{bezoutImpliesUnitMod} et \texttt{spectralRegularizationDetBound}) fonde l'équivalence entre coprimalité des blocs $B_j(X) = X^2 + S_j X + P_j$ et inversibilité de l'opérateur quotient, ainsi que la garantie spectrale $\det(\mathcal{A}_j^*) \ge \mu^2 > 0$.
+    \item \textbf{Arithmétique des tours primorielles $V_r$ (Zenodo DOI : \texttt{10.5281/zenodo.24370704}) :} L'instanciation concrète $\pi_{V_r} : \mathbb{Z} \twoheadrightarrow \mathbb{Z}/V_r\mathbb{Z}$ (\texttt{natModularTranslationInstantiation}) fournit le socle formel de l'élimination modulaire en mémoire bornée $\mathcal{O}(1)$.
+    \item \textbf{Factorisation polynomiale par blocs quadratiques régularisés (Zenodo DOI : \texttt{10.5281/zenodo.25082594}) :} La spécialisation à l'anneau $\mathbb{R}[X]$ (\texttt{bezoutImpliesUnitMod} et \texttt{spectralRegularizationDetBound}) fonde l'équivalence entre coprimalité des blocs $B_j(X) = X^2 + S_j X + P_j$ et inversibilité de l'opérateur quotient, ainsi que la garantie spectrale $\det(\mathcal{A}_j^*) \ge \mu^2 > 0$.
 \end{enumerate}
+
+\section*{Disponibilité des Preuves Formelles \& Transparence IA}
+L'intégralité des preuves formelles en Lean~4 pur (zéro dépendance externe, zéro \texttt{sorryAx}) ainsi que le pipeline d'audit automatique des axiomes sont archivés sur Zenodo (\texttt{DOI : 10.5281/zenodo.24525843}) et accessibles sur GitHub (\texttt{https://github.com}). L'auteur mentionne l'utilisation d'un assistant d'IA générative (Google Gemini) pour la structuration du code Lean~4, l'automatisation de l'intégration continue et la mise en forme LaTeX ; les orientations conceptuelles, formulations mathématiques et validations finales ont été conçues et vérifiées par l'auteur.
+
+\begin{thebibliography}{3}
+\bibitem{bourbaki1989} N. Bourbaki, \emph{Algèbre Commutative, Chapitres 1 à 4}, Masson, Paris, 1985.
+\bibitem{moura2021} L. de Moura et S. Ullrich, \emph{The Lean 4 Theorem Prover and Programming Language}, Automated Deduction -- CADE 28, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, pp. 625--635.
+\bibitem{ribes2010} L. Ribes et P. Zalesskii, \emph{Profinite Groups}, 2\textsuperscript{e} édition, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{40}, Springer, 2010.
+\end{thebibliography}
 
 \end{document}
